@@ -1,11 +1,13 @@
-using Inventory.Utility.Helper;
+using Inventory.Models;
 using Inventory.Repository;
+using Inventory.Repository.BillTypeService;
+using Inventory.Repository.CustomerTypeService;
+using Inventory.Repository.InvoiceTypeService;
+using Inventory.Repository.ProductTypeService;
+using Inventory.Repository.SalesTypeService;
+using Inventory.Utility.Helper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Inventory.Repository.BillTypeService;
-using Inventory.Models;
-using Inventory.Repository.SalesTypeService;
-using Inventory.Repository.InvoiceTypeService;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("ApplicationDbContextConnection") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
@@ -20,6 +22,8 @@ builder.Services.AddRazorPages();
 builder.Services.AddScoped<IBillTypeRepo, BillTypeRepo>();
 builder.Services.AddScoped<ISalesTypeService, SalesTypesService>();
 builder.Services.AddScoped<IInvoiceTypeRepo, InvoiceTypeRepo>();
+builder.Services.AddScoped<ICustomerTypeRepo, CustomerTypeRepo>();
+builder.Services.AddScoped<IProductTypeRepo, ProductTypeRepo>();
 builder.Services.Configure<SuperAdmin>(builder.Configuration.GetSection("SuperAdmin"));
 
 var app = builder.Build();

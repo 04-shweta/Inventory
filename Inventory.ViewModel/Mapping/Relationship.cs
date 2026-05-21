@@ -14,12 +14,7 @@ namespace Inventory.ViewModel.Mapping
             List<CustomerTypeListViewModel> list = new List<CustomerTypeListViewModel>();
             foreach (var customerTypeItem in customerTypeModel)
             {
-                list.Add(new CustomerTypeListViewModel
-                {
-                    CustomerTypeId = customerTypeItem.CustomerTypeId,
-                    CustomerTypeName = customerTypeItem.CustomerTypeName,
-                    Description = customerTypeItem.Description
-                });
+                list.Add(new CustomerTypeListViewModel(customerTypeItem) );
             }
             return list;
         }
@@ -130,13 +125,8 @@ namespace Inventory.ViewModel.Mapping
             List<ProductTypeListViewModel> list = new List<ProductTypeListViewModel>();
             foreach (var ProductTypeTtem in ProductTypes)
             {
-                list.Add(new ProductTypeListViewModel
-                {
-                    ProductTypeId = ProductTypeTtem.ProductTypeId,
-                    ProductTypeName = ProductTypeTtem.ProductTypeName,
-                    Description = ProductTypeTtem.Description
-                });
-            }
+                list.Add(new ProductTypeListViewModel(ProductTypeTtem));
+            }               
             return list;
         }
 
